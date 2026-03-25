@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - SECAN</title>
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="dashboard-pages.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-microscope icon"></i> SECAN
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-border-all"></i> Dashboard
+                </a>
+                <a href="dashboard-profile.html" class="nav-item">
+                    <i class="fa-regular fa-user"></i> My Profile
+                </a>
+                <a href="dashboard-journals.html" class="nav-item">
+                    <i class="fa-solid fa-book-medical"></i> Journals
+                </a>
+                <a href="dashboard-events.html" class="nav-item">
+                    <i class="fa-regular fa-calendar-check"></i> Events
+                </a>
+                <a href="dashboard-fellowships.html" class="nav-item">
+                    <i class="fa-solid fa-award"></i> Fellowships
+                </a>
+                <a href="dashboard-settings.html" class="nav-item active">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="greeting">
+                </div>
+                <!-- Top Right Actions -->
+                <div class="header-actions">
+                    <button class="icon-btn notification-btn" onclick="alert('You have 3 new notifications.')" style="cursor: pointer;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge" style="background:var(--danger); border:2px solid; border-radius:10px; position:absolute; top:-4px; right:-4px; color:white; font-size:0.75rem; min-width:20px; text-align:center;">3</span>
+                    </button>
+                    <div class="user-profile" onclick="window.location.href='dashboard-profile.html';" style="cursor: pointer;">
+                        <img src="dashboard_assets/profile_avatar.png" alt="Profile" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name">Dr. O. Adebayo</span>
+                            <span class="user-role">Active Member</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-header">
+                <h2>Account Settings</h2>
+                <p>Manage your account security, notifications, and preferences.</p>
+            </div>
+
+            <div class="dashboard-grid" style="display: block;">
+                
+                <div class="card" style="margin-bottom: 2rem;">
+                    <div class="card-header">
+                        <h2>Change Password</h2>
+                    </div>
+                    <div class="card-body">
+                        <form class="form-grid" style="grid-template-columns: 1fr; max-width: 600px;">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" class="form-control" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" class="form-control" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" class="form-control" placeholder="Confirm new password">
+                            </div>
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <button type="button" class="btn btn-primary" style="width: auto; align-self: flex-start;">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Notification Preferences</h2>
+                    </div>
+                    <div class="card-body">
+                        <form class="form-grid" style="grid-template-columns: 1fr; max-width: 600px; gap: 1rem;">
+                            
+                            <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer; padding: 0.5rem 0;">
+                                <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--primary-color);">
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 500; color: var(--text-dark);">Email Newsletter</h4>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);">Receive weekly updates on SECAN activities and news.</span>
+                                </div>
+                            </label>
+
+                            <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer; padding: 0.5rem 0;">
+                                <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--primary-color);">
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 500; color: var(--text-dark);">Journal Article Alerts</h4>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);">Get notified when new anatomy research papers are published.</span>
+                                </div>
+                            </label>
+
+                            <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer; padding: 0.5rem 0;">
+                                <input type="checkbox" style="width: 18px; height: 18px; accent-color: var(--primary-color);">
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 500; color: var(--text-dark);">Event Reminders (SMS)</h4>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);">Receive text messages for upcoming registered conferences.</span>
+                                </div>
+                            </label>
+
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <button type="button" class="btn btn-primary" style="width: auto; align-self: flex-start;">Save Preferences</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

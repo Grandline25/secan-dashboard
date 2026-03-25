@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECAN User Dashboard</title>
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-microscope icon"></i> SECAN
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fa-solid fa-border-all"></i> Dashboard
+                </a>
+                <a href="dashboard-profile.html" class="nav-item">
+                    <i class="fa-regular fa-user"></i> My Profile
+                </a>
+                <a href="dashboard-journals.html" class="nav-item">
+                    <i class="fa-solid fa-book-medical"></i> Journals
+                </a>
+                <a href="dashboard-events.html" class="nav-item">
+                    <i class="fa-regular fa-calendar-check"></i> Events
+                </a>
+                <a href="dashboard-fellowships.html" class="nav-item">
+                    <i class="fa-solid fa-award"></i> Fellowships
+                </a>
+                <a href="dashboard-settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="greeting">
+                    <h1>Welcome back, Dr. Adebayo! 👋</h1>
+                    <p>Here's what's happening with your membership today.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="icon-btn notification-btn" onclick="alert('You have 3 new notifications.')" style="cursor: pointer;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge" style="background:var(--danger); border:2px solid; border-radius:10px; position:absolute; top:-4px; right:-4px; color:white; font-size:0.75rem; min-width:20px; text-align:center;">3</span>
+                    </button>
+                    <div class="user-profile" onclick="window.location.href='dashboard-profile.html';" style="cursor: pointer;">
+                        <img src="dashboard_assets/profile_avatar.png" alt="Profile" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name">Dr. O. Adebayo</span>
+                            <span class="user-role">Active Member</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Grid Content -->
+            <div class="dashboard-grid">
+                
+                <!-- Membership Status Card -->
+                <div class="card membership-card">
+                    <div class="card-header">
+                        <h2>Membership Status</h2>
+                        <span class="status-badge active">Active</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="member-id">ID: SEC-2026-8495</div>
+                        <div class="progress-wrap">
+                            <div class="progress-header">
+                                <span>Time until renewal</span>
+                                <span>8 Months left</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-full mt-4">Renew Membership</button>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events Card -->
+                <div class="card events-card stretch-card bg-glass">
+                    <div class="card-header">
+                        <h2>Upcoming Conferences</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="event-item">
+                            <img src="dashboard_assets/event_conference.png" alt="Conference" class="event-thumbnail">
+                            <div class="event-details">
+                                <h4>Annual Anatomy Symposium 2026</h4>
+                                <p><i class="fa-regular fa-calendar" style="width:auto; margin-right:4px;"></i> Oct 12 - 15, 2026</p>
+                                <p><i class="fa-solid fa-location-dot" style="width:auto; margin-right:4px;"></i> Abuja, Nigeria</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Publications -->
+                <div class="card publications-card span-2">
+                    <div class="card-header">
+                        <h2>Recent Publications</h2>
+                        <button class="btn btn-outline">Submit Paper</button>
+                    </div>
+                    <div class="card-body pub-grid">
+                        <div class="pub-item">
+                            <img src="dashboard_assets/journal_cover.png" alt="Journal" class="pub-cover">
+                            <div class="pub-info">
+                                <h4>SECAN Annals - Vol 42</h4>
+                                <span class="pub-date">March 2026 Issue</span>
+                                <a href="#" class="read-more">Read Now <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="pub-item">
+                            <div class="pub-placeholder">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <div class="pub-info">
+                                <h4>Clinical Anatomy Review</h4>
+                                <span class="pub-date">February 2026 Issue</span>
+                                <a href="#" class="read-more">Download <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Announcements -->
+                <div class="card announcements-card">
+                    <div class="card-header">
+                        <h2>Quick Announcements</h2>
+                    </div>
+                    <div class="card-body">
+                        <ul class="announcement-list">
+                            <li>
+                                <div class="icon-wrap warning"><i class="fa-solid fa-bullhorn"></i></div>
+                                <div class="ann-text">
+                                    <strong>Call for Abstracts</strong>
+                                    <span>Deadline is approaching for the Abuja Symposium.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon-wrap success"><i class="fa-solid fa-check-circle"></i></div>
+                                <div class="ann-text">
+                                    <strong>New Website Launched</strong>
+                                    <span>Welcome to the new SECAN portal. Update your profile info.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon-wrap primary"><i class="fa-solid fa-award"></i></div>
+                                <div class="ann-text">
+                                    <strong>Fellowship Awards</strong>
+                                    <span>Nominations are now open for the 2026 fellowships.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,402 @@
+/* Styles for Dashboard Sub-pages */
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h2 {
+  font-size: 1.75rem;
+  color: var(--text-dark);
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.form-group.full-width {
+  grid-column: span 2;
+}
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+.form-control {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  background: white;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.1);
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+}
+
+/* Tables / Lists */
+.table-responsive {
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.data-table th, .data-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+.data-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.data-table tbody tr {
+    transition: var(--transition);
+}
+.data-table tbody tr:hover {
+  background-color: var(--sidebar-bg);
+}
+
+/* Mini Badges */
+.table-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+}
+.bg-success { background: var(--success-bg); color: var(--success); }
+.bg-warning { background: var(--warning-bg); color: var(--warning); }
+.bg-primary { background: #E0E7FF; color: #4F46E5; }
+.bg-danger { background: #FEE2E2; color: var(--danger); }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full-width { grid-column: span 1; }
+  .data-table th, .data-table td { padding: 0.75rem 0.5rem; }
+}
+
+/* Dropdowns */
+.dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background-color: white;
+  min-width: 260px;
+  box-shadow: var(--shadow-lg);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+  z-index: 1000;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.dropdown-menu.show {
+  display: flex;
+}
+
+.dropdown-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+  background-color: #F8FAFC;
+  font-size: 0.9rem;
+}
+
+.dropdown-item {
+  padding: 0.85rem 1.25rem;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: var(--transition);
+}
+
+.dropdown-item:hover {
+  background-color: #F1F5F9;
+  color: var(--primary-color);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECAN-style Notification Dropdown */
+.secan-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 130%;
+    width: 350px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    border: 1px solid #e2e8f0;
+    z-index: 1000;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: inherit;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.secan-dropdown.show {
+    display: flex;
+}
+
+.secan-dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+}
+
+.secan-dropdown-header h4 {
+    color: #1e293b;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.secan-dropdown-header .mark-read {
+    color: var(--primary);
+    font-size: 0.85rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.secan-dropdown-header .mark-read:hover {
+    text-decoration: underline;
+}
+
+.secan-dropdown-body {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.secan-dropdown-body::-webkit-scrollbar {
+    width: 6px;
+}
+.secan-dropdown-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.secan-notif-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.secan-notif-item:hover {
+    background-color: #f8fafc;
+}
+
+.secan-notif-item.unread .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    margin-top: 6px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.secan-notif-item .notif-content {
+    flex: 1;
+}
+
+.secan-notif-item .notif-content p {
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.4;
+}
+
+.secan-notif-item.unread .notif-content p {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.secan-notif-item .notif-content .notif-time {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.secan-dropdown-footer {
+    padding: 0.85rem 1.25rem;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+}
+
+.secan-dropdown-footer a {
+    color: var(--primary);
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.secan-dropdown-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Outlier-style Notification Dropdown */
+.outlier-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 130%;
+    width: 380px;
+    background-color: #1a1a1c;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    border: 1px solid #333;
+    z-index: 1000;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: inherit;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.outlier-dropdown.show {
+    display: flex;
+}
+
+.outlier-dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    border-bottom: 1px solid #333;
+}
+
+.outlier-dropdown-header h4 {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.outlier-dropdown-header .mark-read {
+    color: #e06c4c;
+    font-size: 0.85rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.outlier-dropdown-header .mark-read:hover {
+    text-decoration: underline;
+}
+
+.outlier-dropdown-body {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.outlier-dropdown-body::-webkit-scrollbar {
+    width: 6px;
+}
+.outlier-dropdown-body::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+.outlier-notif-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    border-bottom: 1px solid #2a2a2c;
+    transition: background 0.2s;
+}
+
+.outlier-notif-item:hover {
+    background-color: #242426;
+}
+
+.outlier-notif-item .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #e06c4c;
+    margin-top: 6px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.outlier-notif-item .notif-content {
+    flex: 1;
+}
+
+.outlier-notif-item .notif-content p {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.3;
+}
+
+.outlier-notif-item .notif-content .notif-time {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.outlier-dropdown-footer {
+    padding: 1rem 1.25rem;
+    text-align: right;
+    border-top: 1px solid #333;
+}
+
+.outlier-dropdown-footer a {
+    color: #e06c4c;
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.outlier-dropdown-footer a:hover {
+    text-decoration: underline;
+}

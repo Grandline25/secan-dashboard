@@ -1,0 +1,19 @@
+# Ignore cloned site directories and cache files
+anatomy.org/
+www.anatomy.org/
+assets.informz.net/
+cdn.informz.ca/
+images.informz.net/
+js.monitor.azure.com/
+player.vimeo.com/
+widget.rss.app/
+www.google.com/
+www.googletagmanager.com/
+www.informz.net/
+hts-cache/
+hts-log.txt
+cookies.txt
+backblue.gif
+fade.gif
+AccountPage.html
+index.html
